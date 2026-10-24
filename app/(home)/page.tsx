@@ -49,7 +49,7 @@ export default function HomePage() {
       <TechStackSection theme={theme} />
       <FaqSection />
       <FinalCtaSection />
-      <FooterSection theme={theme} />
+      <FooterSection />
     </div>
   );
 }

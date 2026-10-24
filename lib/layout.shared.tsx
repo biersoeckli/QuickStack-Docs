@@ -1,5 +1,5 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { BookIcon, PlayIcon } from 'lucide-react';
+import { BookIcon, PlayIcon, ArrowLeftRightIcon } from 'lucide-react';
 
 // fill this with your actual GitHub info, for example:
 export const gitConfig = {
@@ -40,6 +40,13 @@ export function baseOptions(): BaseLayoutProps {
         icon: <BookIcon />,
         text: 'Docs',
         url: '/docs',
+        // secondary items will be displayed differently on navbar
+        secondary: false,
+      },
+      {
+        icon: <ArrowLeftRightIcon />,
+        text: 'Alternatives',
+        url: '/alternatives',
         // secondary items will be displayed differently on navbar
         secondary: false,
       },

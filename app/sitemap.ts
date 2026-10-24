@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { source } from '@/lib/source';
+import { alternatives } from '@/lib/alternatives';
 
 export const revalidate = false;
 
@@ -57,7 +58,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 1.0,
     },
+    {
+      url: `${baseUrl}/alternatives`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
   ];
-  
-  return [...staticPages, ...docEntries];
+
+  const alternativePages: MetadataRoute.Sitemap = alternatives.map((alternative) => ({
+    url: `${baseUrl}/alternatives/${alternative.slug}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  }));
+
+  return [...staticPages, ...alternativePages, ...docEntries];
 }

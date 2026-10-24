@@ -1,5 +1,6 @@
 import { source } from '@/lib/source';
 import { llms } from 'fumadocs-core/source';
+import { alternatives } from '@/lib/alternatives';
 import { pillars } from '@/components/landing/features-section';
 import { howItWorksSteps } from '@/components/landing/how-it-works-section';
 import { faqs } from '@/components/landing/faq-section';
@@ -25,6 +26,13 @@ export function GET() {
   const useCasesText = useCases.map(uc =>
     `### ${uc.title}\n${uc.description}\nTags: ${uc.tags.join(', ')}`
   ).join('\n\n');
+
+  const alternativesText = alternatives
+    .map(
+      (alternative) =>
+        `- [${alternative.name} alternative](https://quickstack.dev/alternatives/${alternative.slug}): ${alternative.tagline}`,
+    )
+    .join('\n');
 
   return new Response(`# QuickStack
 
@@ -70,6 +78,11 @@ QuickStack builds applications from Git or deploys container images directly (us
 
 - [Sizing & Costs](https://quickstack.dev/docs/reference/sizing-and-costs): minimum server requirements, workload sizing, storage, high availability, and cost guidance.
 - [Why QuickStack?](https://quickstack.dev/docs/reference/comparison): comparison with managed platforms, self-hosted PaaS tools, and raw Kubernetes.
+
+## Alternatives
+
+- [Alternatives hub](https://quickstack.dev/alternatives): ten comparisons of pricing, deployment model, databases, scaling, and data ownership.
+${alternativesText}
 
 # Features
 

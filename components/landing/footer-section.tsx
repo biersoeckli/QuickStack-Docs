@@ -2,17 +2,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Github } from 'lucide-react';
 
-interface FooterSectionProps {
-  theme: 'light' | 'dark';
-}
-
-export function FooterSection({ theme }: FooterSectionProps) {
+export function FooterSection() {
   const currentYear = new Date().getFullYear();
 
   const footerLinks = {
     product: [
       { label: 'Documentation', href: '/docs' },
       { label: 'Getting Started', href: '/docs/tutorials/installation' },
+      { label: 'Alternatives', href: '/alternatives' },
     ],
     resources: [
       { label: 'GitHub', href: 'https://github.com/biersoeckli/quickstack' },
@@ -32,15 +29,19 @@ export function FooterSection({ theme }: FooterSectionProps) {
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-3">
               <Image
-                src={
-                  theme === 'light'
-                    ? '/img/quickstack-icon.svg'
-                    : '/img/quickstack-icon-dark.svg'
-                }
+                src="/img/quickstack-icon.svg"
                 alt="QuickStack"
                 width={28}
                 height={28}
-                className="h-7 w-7"
+                className="h-7 w-7 dark:hidden"
+              />
+              <Image
+                src="/img/quickstack-icon-dark.svg"
+                alt=""
+                width={28}
+                height={28}
+                className="hidden h-7 w-7 dark:block"
+                aria-hidden="true"
               />
               <span className="text-base font-semibold tracking-tight text-foreground">
                 QuickStack
