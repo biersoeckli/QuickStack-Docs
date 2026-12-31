@@ -13,7 +13,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
   const page = source.getPage(params.slug);
   if (!page) notFound();
 
-  if (page.data.type === 'openapi') {
+  if (page.type === 'openapi') {
     return (
       <DocsPage full>
         <DocsTitle>{page.data.title}</DocsTitle>

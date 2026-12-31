@@ -23,7 +23,7 @@ export default async function Page({ params }: Props) {
   }
 
   const page = source.getPage(['rest-api', 'reference', ...slug]);
-  if (!page || page.data.type !== 'openapi') notFound();
+  if (!page || page.type !== 'openapi') notFound();
   return (
     <DocsPage full>
       <DocsTitle>{page.data.title}</DocsTitle>
@@ -35,7 +35,7 @@ export default async function Page({ params }: Props) {
 export function generateStaticParams() {
   return [
     { slug: [] },
-    ...source.getPages().filter((page) => page.data.type === 'openapi')
+    ...source.getPages().filter((page) => page.type === 'openapi')
       .map((page) => ({ slug: page.slugs.slice(2) })),
   ];
 }
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   if (!slug?.length) return { title: 'REST API Reference', description: 'QuickStack REST API endpoints.' };
   const page = source.getPage(['rest-api', 'reference', ...slug]);
-  if (!page || page.data.type !== 'openapi') notFound();
+  if (!page || page.type !== 'openapi') notFound();
   return {
     title: page.data.title,
     description: page.data.description,
