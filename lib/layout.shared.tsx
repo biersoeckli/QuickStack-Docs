@@ -1,5 +1,5 @@
 import type { BaseLayoutProps } from 'fumadocs-ui/layouts/shared';
-import { BookIcon, PlayIcon } from 'lucide-react';
+import { BookIcon, BracesIcon, PlayIcon } from 'lucide-react';
 
 // fill this with your actual GitHub info, for example:
 export const gitConfig = {
@@ -8,7 +8,7 @@ export const gitConfig = {
   branch: 'main',
 };
 
-export function baseOptions(): BaseLayoutProps {
+export function baseOptions() {
   return {
     nav: {
       transparentMode: 'top', 
@@ -43,7 +43,13 @@ export function baseOptions(): BaseLayoutProps {
         // secondary items will be displayed differently on navbar
         secondary: false,
       },
+      {
+        icon: <BracesIcon />,
+        text: 'API Reference',
+        url: '/docs/rest-api/reference',
+        secondary: false,
+      },
     ],
     githubUrl: `https://github.com/${gitConfig.user}/QuickStack`,
-  };
+  } satisfies BaseLayoutProps;
 }

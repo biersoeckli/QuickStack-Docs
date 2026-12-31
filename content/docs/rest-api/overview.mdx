@@ -24,6 +24,8 @@ The key has the same permissions as its owner. It can only access apps that the 
 
 ## OpenAPI documentation
 
+Browse the [REST API Reference](/docs/rest-api/reference) for available operations, parameters, and responses.
+
 QuickStack can expose interactive API documentation and the OpenAPI specification on the instance:
 
 - [`/api/v1/openapi`](/api/v1/openapi) — interactive OpenAPI UI
@@ -44,6 +46,6 @@ Then pass `quickstack.openapi.json` to an OpenAPI-compatible generator of your c
 For JavaScript and TypeScript, you can also use the official [QuickStack SDK](/docs/rest-api/javascript-typescript-sdk), which provides typed methods generated from the QuickStack API.
 </Callout>
 
-<Callout type="warn">
-**Canary:** QuickStack can also expose a remote [MCP Server](/docs/mcp-server) generated from this REST API, so AI clients such as Claude Code, Codex and GitHub Copilot can call operations with a REST API key. It is a canary feature and can return secrets in plaintext.
+<Callout type="info">
+**Beta:** QuickStack can also expose a remote [MCP Server](/docs/mcp-server) generated from this REST API, so AI clients such as Claude Code, Codex and GitHub Copilot can call operations with a REST API key. Secret fields are redacted by default.
 </Callout>

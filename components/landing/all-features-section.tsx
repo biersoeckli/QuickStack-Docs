@@ -265,11 +265,6 @@ export const featureGroups: FeatureGroup[] = [
         description: 'Claude Code, opencode, Gemini CLI, GitHub Copilot CLI.',
       },
       {
-        title: 'Warm pools',
-        description:
-          'Pre-warmed sandbox instances so an agent starts instantly instead of cold-booting a container.',
-      },
-      {
         title: 'Locked-down agent networking',
         description:
           'Same deny-by-default model: an agent only reaches the apps you explicitly allow.',

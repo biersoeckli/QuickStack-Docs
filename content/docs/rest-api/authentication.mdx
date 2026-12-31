@@ -50,11 +50,12 @@ Set an optional expiration date when creating a key. To revoke a key before it e
 
 ## Error responses
 
-Errors use the `application/problem+json` content type and include a status, title, and sometimes a detail message.
+Errors use the `application/problem+json` content type and include a `type`, `title` and `status`, plus an optional `detail` message. Validation errors can also include an `errors` array with `path` and `message` entries for each invalid field.
 
 | Status | Meaning |
 |--------|---------|
 | `400` | Invalid request data or an operation QuickStack cannot perform |
 | `401` | Missing, malformed, expired, deleted, or invalid API key |
 | `404` | The requested app or deployment does not exist, or is not accessible |
+| `422` | Request validation failed for one or more fields |
 | `500` | An unexpected server error |

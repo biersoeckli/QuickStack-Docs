@@ -10,7 +10,7 @@ QuickStack-specific terms and the key underlying technologies.
 ---
 
 ## Agent Sandbox
-The deployable AI workload managed by QuickStack. An Agent Sandbox belongs to a project; each running instance is a Sandbox Instance. You can start, stop, and open several Sandbox Instances of an Agent Sandbox, including Warm Pool instances. See [Agent Sandbox](/docs/how-to/agents).
+The deployable AI workload managed by QuickStack. An Agent Sandbox belongs to a project; each running instance is a Sandbox Instance. You can start, suspend, resume, stop, and open several Sandbox Instances of an Agent Sandbox. See [Agent Sandbox](/docs/how-to/agents).
 
 ## Agent Sandbox Template
 A predefined Agent Sandbox configuration including its CLI harness and startup steps. QuickStack ships templates such as OpenCode Web, Gemini CLI, and Claude Code CLI.
@@ -37,7 +37,7 @@ A group of servers (nodes) that work together as a single Kubernetes environment
 An optional cluster component that QuickStack can install, update, and in some cases remove, such as Longhorn, cert-manager, the Kubernetes Agent Sandbox, or gVisor. See [Cluster Add-ons](/docs/how-to/admin/cluster-add-ons).
 
 ## Container Rate Limits
-The app settings that control **Replica Count**, **Memory Limit**, **Memory Reservation**, **CPU Limit**, and **CPU Reservation**, found on the app's **General** tab. See [Scaling & Resource Limits](/docs/how-to/deployments/scaling).
+The app settings that control **Replica Count**, **Memory Limit**, **Memory Reservation**, **CPU Limit**, and **CPU Reservation**, found under **Settings → Deployment**. See [Scaling & Resource Limits](/docs/how-to/deployments/scaling).
 
 ## Cordon
 Kubernetes operation that marks a node as non-schedulable — new pods are not placed there, but existing ones keep running.
@@ -94,16 +94,19 @@ Guaranteed amount of RAM Kubernetes ensures is always available to a container. 
 The identifier a Sandbox Instance uses to select a model through its LLM Gateway. See [LLM Gateway](/docs/how-to/agents/llm-gateway).
 
 ## Network Policy
-A Kubernetes resource that controls ingress and egress traffic for a pod. In QuickStack, policies are made of explicit per-app ingress and egress rules, plus an internet-access switch. See [Networking](/docs/how-to/networking).
+A Kubernetes resource that controls ingress and egress traffic for a pod. In QuickStack, policies are made of explicit per-app ingress and egress rules, plus separate **Internet Access** and **Traefik Access** switches. See [Networking](/docs/how-to/networking).
+
+## Traefik Access
+The network-policy permission that lets a workload reach other apps and agents through the cluster's Traefik ingress, including through their app and agent domains. It is independent of **Internet Access** and only applies while network policies are active. See [Networking](/docs/how-to/networking).
 
 ## Project
-A logical grouping of apps and databases in QuickStack. All workloads in a project share a network namespace and can communicate via internal hostnames. A project is typed as **App** or **Agent** at creation.
+A logical grouping of workloads in QuickStack. A project can contain apps, databases, and Agent Sandboxes; all workloads in the project share a network namespace and can communicate via internal hostnames.
 
 ## Project Canvas
 The main view of a project. It is a network graph where every app, database, and Agent Sandbox is a node and connections are edges. Selecting a node opens a details drawer for creating, configuring, deploying, and monitoring the workload. See [Project Canvas](/docs/how-to/project-canvas).
 
 ## Project Network Graph
-The visual graph view inside the [Project Canvas](/docs/how-to/project-canvas) that shows and edits the network connections between apps and databases. See [Networking & Policies](/docs/how-to/networking).
+The visual graph view inside the [Project Canvas](/docs/how-to/project-canvas) that shows and edits the network connections between apps, databases, and Agent Sandboxes. See [Networking & Policies](/docs/how-to/networking).
 
 ## QuickStack.me Domain
 A built-in "magic" domain that automatically resolves to your server's public IP, providing instant HTTPS without DNS configuration. See [QuickStack.me](/docs/how-to/networking/quickstack-me).
@@ -124,7 +127,10 @@ The Kubernetes `RuntimeClass` a Sandbox Instance runs under: the k3s default run
 An S3-compatible bucket configured in QuickStack as a backup destination. See [S3 Targets](/docs/how-to/backups/s3-targets).
 
 ## Sandbox Instance
-A running instance of an Agent Sandbox. Each **Start New Sandbox** action creates one. See [Agent Sandbox](/docs/how-to/agents#sandbox-instances).
+A running instance of an Agent Sandbox. Each **Start sandbox** action creates one. See [Agent Sandbox](/docs/how-to/agents#sandbox-instances).
+
+## Sandbox Virtual Key
+A LiteLLM virtual key created for exactly one Sandbox Instance. QuickStack stores it in a per-sandbox Kubernetes Secret, deletes it when the sandbox is stopped, and keeps it across suspend and resume. See [LLM Gateway](/docs/how-to/agents/llm-gateway#per-sandbox-virtual-keys).
 
 ## Shared Volume
 A ReadWriteMany volume that multiple apps in the same project can mount. See [Shared Volumes](/docs/how-to/storage/shared-volumes).
@@ -159,7 +165,13 @@ An extra security layer requiring a TOTP code from an authenticator app in addit
 Persistent storage mounted into a container. Data on a volume survives container restarts and redeployments. See [Volumes](/docs/how-to/storage/volumes).
 
 ## Warm Pool Replicas
-The number of pre-warmed Sandbox Instances QuickStack keeps ready so a new Sandbox Instance starts instantly. Configurable from 0 to 10. See [Agent Sandbox](/docs/how-to/agents).
+Pre-warmed Sandbox Instances that QuickStack can keep ready so a new Sandbox Instance starts instantly. Warm pools are temporarily disabled: the setting is stored but ignored and is not editable in the UI, and every sandbox start cold-starts. See [Agent Sandbox](/docs/how-to/agents).
+
+## Node Monitoring History
+A record of CPU, memory, and node filesystem usage over time for each cluster node. QuickStack collects samples every five minutes and keeps them according to the configured retention. See [Cluster Monitoring](/docs/how-to/admin/cluster-monitoring).
+
+## App Volume Filesystem Usage
+The occupied, available, and total capacity of an app volume's filesystem. It excludes storage consumed by snapshots outside that filesystem. See [Volumes](/docs/how-to/storage/volumes).
 
 ## Webhook
 A URL that triggers a QuickStack deployment when called via HTTP POST. Used for CI/CD automation. See [Webhooks](/docs/how-to/deployments/webhooks-auto-deploy).

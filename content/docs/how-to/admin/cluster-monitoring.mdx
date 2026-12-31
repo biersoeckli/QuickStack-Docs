@@ -1,13 +1,23 @@
 ---
 sidebar_position: 3
 title: "Cluster Monitoring"
-description: "Monitor CPU, RAM, and disk usage across QuickStack cluster nodes."
-keywords: ["QuickStack cluster monitoring", "node health", "CPU", "memory", "disk usage"]
+description: "Monitor CPU, RAM, storage, and App Volume usage across QuickStack cluster nodes and workloads."
+keywords: ["QuickStack cluster monitoring", "node health", "CPU", "memory", "disk usage", "monitoring history"]
 ---
 
 ## Accessing the monitoring view
 
-Go to **Monitoring** in the main menu to see CPU, memory, and disk usage across all cluster nodes.
+Go to **Monitoring** in the main menu to see cluster, app, and volume metrics. A compact **Cluster history** overview is also shown at the top of the **Projects** page.
+
+The Monitoring page has two cluster views:
+
+- **Cluster history** — CPU, RAM, and storage over time, with a selectable time range (last hour, 5 hours, today, 24 hours, 48 hours, 7 days, or all retained data).
+- **Current usage** — live cluster CPU, RAM, and storage charts plus the per-node table.
+
+Below the cluster section are two tabs:
+
+- **App Resource Usage** — current CPU and RAM per app, with a link to each app's **Stats** tab.
+- **App Volumes Capacity** — filesystem usage for app volumes across projects, with a link to the app's volume settings.
 
 ## Understanding metrics
 
@@ -21,15 +31,25 @@ Go to **Monitoring** in the main menu to see CPU, memory, and disk usage across 
 
 When usage exceeds 90%, you may see: failed deployments, backup failures, app crashes, or system instability.
 
-### Disk metrics
+### Storage metrics
 
-Three disk metrics are shown per node:
+Node storage reports node filesystem usage and volume reservation:
 
-- **Used Disk Space** — currently in use
-- **Free but Unusable Disk Space** — free but reserved by the OS
-- **Available Disk Space** — usable by deployed applications
+- **Used** — filesystem space currently used on the nodes
+- **Reserved beyond node usage** — storage requested by PersistentVolumeClaims that is not yet reflected as filesystem usage
+- **Remaining** — unused capacity on the node filesystems
 
-Used + Free but Unusable = total "occupied" disk space on the node.
+The chart in **Current usage** shows these three segments. The per-node table shows CPU, RAM, and storage usage as progress bars. If some node metrics cannot be read, the page labels the affected totals as incomplete or unavailable instead of showing stale values.
+
+### Monitoring history
+
+QuickStack collects app and node measurements every **five minutes**. History is kept for **24 hours** by default. If collection stops or is delayed, charts show a gap after the last sample rather than connecting across missing data. A chart without samples yet shows a no-measurements message until data arrives.
+
+Administrators can change the retention from 1 hour to 7 days in **Settings → Platform → Operations & Maintenance → Monitoring history**.
+
+### App stats and volume history
+
+Open an app in the **Project Canvas** and go to its **Stats** tab to see historical CPU, RAM, and per-volume filesystem usage charts alongside current values. The time range selector only offers ranges within the configured retention. The **Volumes** card under **Settings → Storage** also shows filesystem usage for each volume.
 
 ## What to do when resources are high
 
@@ -39,7 +59,10 @@ Used + Free but Unusable = total "occupied" disk space on the node.
 | **RAM** | Review container memory limits; add RAM or nodes |
 | **Disk** | Run [disk cleanup](/docs/how-to/admin/updates-and-maintenance#disk-space--cleanup); expand disk or add nodes |
 
+If node storage metrics stay unavailable, inspect the QuickStack logs for `[NodeStorageDiagnostics]` messages, which report rejected filesystem measurements and their reason.
+
 ## Related
 
 - [Cluster nodes](/docs/how-to/admin/cluster-nodes) — add/remove nodes
-- [Updates & maintenance](/docs/how-to/admin/updates-and-maintenance) — disk cleanup tools
+- [Updates & maintenance](/docs/how-to/admin/updates-and-maintenance) — disk cleanup tools and monitoring history retention
+- [Volumes](/docs/how-to/storage/volumes)

@@ -10,7 +10,7 @@ The **Project Canvas** is the main view for creating, configuring, and operating
 <img src="/img/docs/project-canva-and-app-drawer/project-canva.png" alt="Project Canvas network graph showing an app connected to PostgreSQL, Redis, and the internet" />
 
 - **Network graph** — a visual map of the apps, databases, Agent Sandboxes, and the connections between them.
-- **Table** — a simple list of the project's apps.
+- **Table** — a simple list of the project's apps, databases, and Agent Sandboxes.
 
 The Project Canvas is the default and the fastest way to inspect and operate on an app without leaving the project.
 
@@ -65,8 +65,8 @@ If an app has no source connected yet, the drawer shows the **Connect App Source
 | **Deployments** | Latest deployments, build status, logs, rollback, and webhook settings (default tab) |
 | **DB Access** | Database credentials and DB tools — databases only |
 | **Logs** | Live application logs and the interactive terminal |
-| **Stats** | CPU and memory usage for the running pods |
-| **Backups** | Backup history for the app's volume schedules — only if the app has volumes |
+| **Stats** | Historical and current CPU, RAM, and volume usage for the app |
+| **Backups** | Backup history across the app's backup schedules — only if the app has volumes |
 | **Settings** | Source, deployment, environment, networking, storage, and advanced configuration |
 
 ### Deployments
@@ -91,11 +91,11 @@ See [Database tools](/docs/how-to/databases/db-tools) for details.
 ### Logs and Stats
 
 - **Logs** streams the running container logs with pod selection, a fullscreen mode, and an interactive **Terminal** (write access required).
-- **Stats** shows live CPU and memory usage, refreshed every 10 seconds.
+- **Stats** shows current CPU and RAM along with historical CPU, RAM, and per-volume filesystem usage charts. Use the time-range selector to choose a period within the configured retention. History is collected every five minutes; gaps indicate that collection stopped or was delayed. See [Cluster Monitoring](/docs/how-to/admin/cluster-monitoring#monitoring-history).
 
 ### Backups
 
-If the app has volumes, the **Backups** tab lists its backup schedules. Click a schedule to open a nested drawer with its individual backups (**Created** and **Size**), or configure a new schedule. See [Volume Backups](/docs/how-to/backups/volume-backups).
+If the app has volumes, the **Backups** tab lists backups across all of its schedules in one table (**Created**, **Size**, **Backup Location**, **Type**, and download action). Use **Edit Backup Schedules** to manage schedules in a nested drawer, or the split-button menu to **Run backup now** for a specific schedule. See [Volume Backups](/docs/how-to/backups/volume-backups).
 
 ### Settings
 
@@ -106,9 +106,9 @@ The **Settings** tab groups all app configuration into sections:
 | **Source** | Git/container source, branch, credentials, build method, Dockerfile path, framework configuration |
 | **Deployment** | [Container Rate Limits](/docs/how-to/deployments/scaling) (replicas, CPU, memory) and [advanced container settings](/docs/how-to/deployments/container-configuration) |
 | **Environment** | Environment variables and build arguments (nested **Environment variables** drawer) |
-| **Networking** | Domains, node ports, and network policies (nested **Network policies** drawer) |
+| **Networking** | Domains, [network policies](/docs/how-to/networking), and **Advanced network settings** (nested drawer with node ports and [basic auth](/docs/how-to/networking/basic-auth)) |
 | **Storage** | [Volumes](/docs/how-to/storage/volumes), [shared volumes](/docs/how-to/storage/shared-volumes), and [file mounts](/docs/how-to/storage/file-mounts) |
-| **Advanced** | Basic auth and health checks (nested **Health checks** drawer) |
+| **Advanced** | [Health checks](/docs/how-to/observability/health-checks) (nested **Health checks** drawer) |
 
 Changes are saved immediately but only take effect after you click **Deploy**.
 
@@ -135,6 +135,7 @@ Right-click an app node to act without opening the drawer:
 - **Deploy** — **Deploy**, **Rebuild**, **Start**, **Stop**
 - **View Deployments**, **View Logs**, **View Backups**, **View Settings**
 - **Enable / Disable Egress Internet Access**
+- **Enable / Disable Egress Traefik Access**
 - **Delete App** — permanently deletes the app and its data
 
 ### Connection

@@ -32,13 +32,13 @@ QuickStack provides pre-configured [templates](/docs/how-to/templates#database-t
 
 Other apps in the same project connect via the **service hostname**:
 
-- **Hostname:** `svc-<app-id>.<project-id>.svc.cluster.local` (copy the exact value from the database's **Settings → Networking** → **Network Policy** rule actions → **Copy internal hostname**)
+- **Hostname:** `svc-<app-id>.<project-id>.svc.cluster.local` (copy the exact value from the database's **Settings → Networking → Edit network policies** rule actions → **Copy internal hostname**)
 - **Port:** standard port for the engine (PostgreSQL: `5432`, MySQL/MariaDB: `3306`, MongoDB: `27017`, Redis: `6379`)
 - **Credentials:** shown in the **DB Access** tab in the app drawer
 
 <Callout>
 **Allow the connection first**
-Database templates restrict internet egress and use explicit network policy rules. Add an ingress rule for the calling app on the database's **Settings → Networking** section (or an egress rule on the app) before connecting. See [Networking](/docs/how-to/networking).
+Database templates restrict internet egress and use explicit network policy rules. Add an ingress rule for the calling app on the database's **Settings → Networking → Edit network policies** section (or an egress rule on the app) before connecting. See [Networking](/docs/how-to/networking).
 </Callout>
 
 <Callout>
