@@ -5,7 +5,7 @@ description: "How apps and databases communicate inside a project, and how to co
 keywords: ["QuickStack networking", "internal hostname", "service discovery", "network policies", "ingress", "egress", "firewall", "isolation"]
 ---
 
-Network policies decide which apps and databases in a project may communicate, and which may reach the internet. QuickStack is secure by default: connections have to be created explicitly.
+Network policies decide which apps and databases in a project may communicate, which may reach the internet, and which may reach other workloads through Traefik. QuickStack is secure by default: connections have to be created explicitly.
 
 <Callout>
 **By default, apps cannot talk to each other or reach the internet.** You allow traffic by creating connections explicitly. This is a security feature that prevents accidental exposure of internal services.
@@ -30,7 +30,7 @@ flowchart LR
 There are two ways to change policies:
 
 1. **Project Canvas** — the recommended, visual way to connect and disconnect apps across a project.
-2. **App drawer → Settings → Networking** — fine-grained editing of a single app's rules.
+2. **App drawer → Settings → Networking → Edit network policies** — fine-grained editing of a single app's rules.
 
 ## Change policies in the Project Canvas (recommended)
 
@@ -74,6 +74,12 @@ Right-click an edge and choose **Delete connection**. This removes the underlyin
 
 Right-click an app node and choose **Enable / Disable Egress Internet Access**.
 
+### Toggle Traefik access
+
+Right-click an app or Agent Sandbox node and choose **Enable / Disable Egress Traefik Access**.
+
+**Traefik Access** is independent of **Internet Access** and is off by default. It allows the workload to reach apps and agents exposed through the cluster's Traefik ingress, including through their app and agent domains. It only applies while **Network Policies** are active. Enable it when one workload needs to call another workload's public domain without granting broad access to private cluster addresses or the public internet.
+
 ### Arrange the layout
 
 Drag nodes to reposition them. The layout is saved per project on the server, so it is shared across browsers. **Reset** restores the automatic layout.
@@ -82,7 +88,7 @@ Drag nodes to reposition them. The layout is saved per project on the server, so
 
 For precise control over a single app, edit its rules in the app's drawer.
 
-1. Open the app in the **Project Canvas** and go to **Settings → Networking** → **Network Policy**.
+1. Open the app in the **Project Canvas** and go to **Settings → Networking → Edit network policies**.
 2. Toggle **Network Policies** on.
 3. Add **Ingress rules** (who can access this app) and **Egress rules** (where this app can connect).
 4. Click **Save & Apply Changes** and confirm.
@@ -112,9 +118,11 @@ For precise control over a single app, edit its rules in the app's drawer.
 When the target is a managed database, QuickStack pre-fills the standard port and shows a **Recommended** badge: MariaDB/MySQL `3306`, MongoDB `27017`, PostgreSQL `5432`, Redis `6379`.
 </Callout>
 
-### Internet Access
+### Internet Access and Traefik Access
 
 **Internet Access** is a separate egress switch: **on** lets the app open outbound connections to public addresses, **off** restricts it to the workloads you explicitly allow.
+
+**Traefik Access** is an independent egress switch in the **Egress rules** section. When **on**, the app can reach other apps and agents through this cluster's Traefik ingress, including their configured domains. It is **off** by default and does not enable general internet access. This is useful when an app must call another app's public domain but should not reach private cluster addresses. The same switches are available in the **Network Policy** drawer of an Agent Sandbox.
 
 ### Copy an internal hostname
 
@@ -156,6 +164,7 @@ Set these as [environment variables](/docs/how-to/deployments/redeploy-and-rollb
 | Connection refused between apps | Confirm an ingress rule exists on the receiving app for the port it listens on |
 | App can't connect to a database | Add an egress rule on the app to the database, or an ingress rule on the database |
 | App can't reach the internet | Turn on **Internet Access** in the app's egress rules |
+| App can't reach another workload through its domain | Turn on **Traefik Access** in the app's egress rules |
 | Another app can't reach this app | Add an ingress rule for that app, or a domain for external traffic |
 | Name does not resolve | Verify you copied the full hostname, including the project ID |
 | Policy doesn't seem to apply | Confirm there are no unsaved changes, then click **Save & Apply Changes** |

@@ -60,9 +60,10 @@ Environment variables are key-value pairs injected at runtime. They are stored i
 ### Editing env vars
 
 1. Open the app in the **Project Canvas** and go to **Settings → Environment**.
-2. Edit variables in the text area, one `KEY=VALUE` per line.
-3. Click **Save**.
-4. Click **Deploy** for changes to take effect.
+2. Env values are hidden in the list. Use the eye icon to reveal a value or click a masked value to copy it. Click **Edit variables** to open the editor.
+3. Edit variables in the text area, one `KEY=VALUE` per line.
+4. Click **Save**.
+5. Click **Deploy** for changes to take effect.
 
 ```
 DATABASE_URL=postgres://user:pass@svc-app-xyz:5432/db
@@ -90,7 +91,7 @@ DATABASE_URL=postgres://user:pass@svc-app-xyz.<project-id>.svc.cluster.local:543
 REDIS_URL=redis://svc-app-abc.<project-id>.svc.cluster.local:6379
 ```
 
-Copy the exact value from the app's **Settings → Networking** → **Network Policy** → rule actions → **Copy internal hostname**. See [Networking](/docs/how-to/networking) for details.
+Copy the exact value from the app's **Settings → Networking → Edit network policies** → rule actions → **Copy internal hostname**. See [Networking](/docs/how-to/networking) for details.
 
 ### Build arguments
 

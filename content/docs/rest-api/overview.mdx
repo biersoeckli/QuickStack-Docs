@@ -44,6 +44,36 @@ Then pass `quickstack.openapi.json` to an OpenAPI-compatible generator of your c
 For JavaScript and TypeScript, you can also use the official [QuickStack SDK](/docs/rest-api/javascript-typescript-sdk), which provides typed methods generated from the QuickStack API.
 </Callout>
 
-<Callout type="warn">
-**Canary:** QuickStack can also expose a remote [MCP Server](/docs/mcp-server) generated from this REST API, so AI clients such as Claude Code, Codex and GitHub Copilot can call operations with a REST API key. It is a canary feature and can return secrets in plaintext.
+## Pagination
+
+List endpoints return a paginated response envelope:
+
+| Endpoint group | Methods |
+|----------------|---------|
+| Projects | `GET /api/v1/projects` |
+| Apps | `GET /api/v1/apps`, `GET /api/v1/apps/{appId}/deploy` |
+| Agents | `GET /api/v1/agents`, `GET /api/v1/agents/{agentId}/sandboxes`, `GET /api/v1/agents/{agentId}/sandboxes/{sandboxName}/files` |
+
+Pass `limit` (1–100, default `50`) and optionally `cursor` as query parameters:
+
+```bash
+curl "https://<your-quickstack-host>/api/v1/apps?limit=25" \
+  -H "Authorization: Bearer <api-key>"
+```
+
+Every response uses this shape:
+
+```json
+{
+  "items": [],
+  "total": 0,
+  "limit": 25,
+  "nextCursor": null
+}
+```
+
+When `nextCursor` is not `null`, pass it together with `limit` to fetch the next page. The cursor is opaque; do not construct or modify it yourself.
+
+<Callout type="info">
+**Beta:** QuickStack can also expose a remote [MCP Server](/docs/mcp-server) generated from this REST API, so AI clients such as Claude Code, Codex and GitHub Copilot can call operations with a REST API key. Secret fields are redacted by default.
 </Callout>

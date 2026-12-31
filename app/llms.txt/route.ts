@@ -42,7 +42,7 @@ QuickStack builds applications from Git or deploys container images directly (us
 
 ## Platform model
 
-- A project contains apps, databases, and, on the canary channel, Agent Sandboxes.
+- A project contains apps, databases, and, with the canary add-on, Agent Sandboxes.
 - Git-source apps are built with Framework builds, Railpack, or a Dockerfile through BuildKit, then stored in the internal registry. Image-source apps and templates pull their images directly.
 - Clicking **Deploy** applies the saved configuration and performs a Kubernetes rolling update. Settings are staged until deployment.
 - Traefik routes HTTP(S) traffic and obtains Let's Encrypt certificates. Internal workload networking is deny-by-default; node ports expose non-HTTP services.
@@ -63,7 +63,7 @@ QuickStack builds applications from Git or deploys container images directly (us
 ## Automation and experimental features
 
 - [REST API & SDK](https://quickstack.dev/docs/rest-api/overview): automate projects and app workloads with API keys and the JavaScript/TypeScript SDK.
-- [MCP Server (Canary)](https://quickstack.dev/docs/mcp-server): connect AI clients through the Model Context Protocol.
+- [MCP Server (Beta)](https://quickstack.dev/docs/mcp-server): expose read-only or read-write Model Context Protocol access with secret fields redacted by default.
 - [Agent Sandbox (Canary)](https://quickstack.dev/docs/how-to/agents): run isolated Agent Sandbox instances, optionally with gVisor and an LLM Gateway. These features require the canary channel and should be treated as experimental.
 
 ## Planning

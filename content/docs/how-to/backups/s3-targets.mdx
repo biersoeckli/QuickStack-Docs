@@ -39,6 +39,7 @@ Use `http://host:port` for S3-compatible servers that do not serve TLS, such as 
 |--------|---------|-------------|
 | **Use AWS Signature Version 4 (v4auth)** | On | Sign requests with AWS Signature v4. Turn off only for providers that require the legacy signature |
 | **Force path-style addressing (forcepathstyle)** | Off | Use `endpoint/bucket` instead of `bucket.endpoint`. Required by some S3-compatible providers |
+| **Use single PutObject upload** | Off | Upload backup archives with one PutObject request instead of a multipart upload. Enable only for S3-compatible targets that do not support multipart uploads. Single requests are limited by the target's maximum object size, so large backups can fail with `EntityTooLarge` |
 
 <Callout type="error">
 **Credentials**

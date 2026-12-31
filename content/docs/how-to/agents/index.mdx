@@ -2,10 +2,10 @@
 sidebar_position: 1
 title: "Agent Sandbox"
 description: "Run Agent Sandboxes and their Sandbox Instances in QuickStack."
-keywords: ["QuickStack agents", "agent sandbox", "Claude Code", "OpenCode", "Gemini CLI", "Copilot CLI", "warm pool", "gVisor"]
+keywords: ["QuickStack agents", "agent sandbox", "Claude Code", "OpenCode", "Gemini CLI", "Copilot CLI", "gVisor"]
 ---
 
-An **Agent** is a long-lived, isolated workspace definition. From an Agent, QuickStack creates an **Agent Sandbox** workload, and each running instance is a **Sandbox Instance**. Agent Sandboxes live in agent-type projects and use the same networking, storage, and logs as apps.
+An **Agent** is a long-lived, isolated workspace definition. From an Agent, QuickStack creates an **Agent Sandbox** workload, and each running instance is a **Sandbox Instance**. Agent Sandboxes live in projects alongside apps and databases and use the same networking, storage, and logs.
 
 <Callout type="warn">
 **Experimental / canary**
@@ -23,10 +23,10 @@ Once the add-on is ready, Agent Sandboxes are available in the sidebar.
 
 ## Create an Agent Sandbox
 
-1. Create a project of type **Agent**.
+1. Open an existing project or create one. Projects are not typed—apps, databases, and Agent Sandboxes can live in the same project.
 2. In the project, click **Create Agent** (or start from **Create Agent from Template**).
-3. Give it a name and choose its **LLM Gateway** and **Model Alias**.
-4. Review the Agent Sandbox's configuration tabs: **Source**, **Prompt**, **Container**, **Storage**, **Networking**, and **Secrets**.
+3. Give it a name and choose its **LLM Gateway** and **Model Aliases**.
+4. Review the configuration in the Agent drawer's **Configuration** tab: **Source** (source and LLM Gateway configuration), **Container** (rate limits, advanced container settings, health checks), **Environment**, **Storage**, and **Networking**.
 5. Click **Deploy**.
 
 ## Agent Sandbox templates
@@ -46,16 +46,14 @@ Templates install the corresponding CLI into the Agent Sandbox's volume at first
 
 ## Sandbox Instances
 
-An Agent Sandbox can have multiple running instances. Open the Agent and use the **Agent Sandboxes** card:
+An Agent Sandbox can have multiple running instances. Open the Agent node in the **Project Canvas** drawer and use the **Sandboxes** tab:
 
-- **Start New Sandbox** creates a new Sandbox Instance.
-- Each row shows a Sandbox Instance with its **Sandbox Name**, **Status**, and **Created** time.
-- Actions: **View Logs**, **Open Agent UI** (when the template provides one), **Open Files**, **Open Terminal**, and **Stop Sandbox**.
+- **Start sandbox** creates a new Sandbox Instance. Use the split-button menu for **Start with custom tag**.
+- Each row shows a Sandbox Instance with its **Sandbox Name**, **Status**, **Custom Tag** (if set), and **Created** time.
+- Actions: **View Logs**, **Open Agent UI** (when the template provides one), **Open Files**, **Open Terminal**, **Suspend**, **Resume**, and **Stop**.
+- **Suspend** releases the sandbox compute while keeping its volumes, identity, and virtual key. **Resume** recreates the pod with the existing volumes. **Stop** deletes the sandbox and revokes its virtual key.
+- A **Custom Tag** identifies a sandbox and its per-custom-tag volume data. **Delete custom tag data** in the start menu permanently removes stored data for that tag across the Agent's per-custom-tag volumes; it is rejected while a sandbox with that tag exists.
 
-<Callout>
-**Warm pools**
-**Warm Pool Replicas** (0–10) in the Agent Sandbox's **Container Configuration** keeps pre-warmed Sandbox Instances ready so a new Sandbox Instance starts instantly instead of cold-booting a container. Higher values consume more cluster resources.
-</Callout>
 
 ## Runtime isolation
 

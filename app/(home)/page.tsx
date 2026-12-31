@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { HeroSection } from '@/components/landing/hero-section';
 import { FeaturesSection } from '@/components/landing/features-section';
+import { McpSection } from '@/components/landing/mcp-section';
 import { ScaleSection } from '@/components/landing/scale-section';
 import { OwnershipSection } from '@/components/landing/ownership-section';
 import { LifecycleSection } from '@/components/landing/lifecycle-section';
@@ -39,6 +40,7 @@ export default function HomePage() {
     <div className="flex flex-col bg-neutral-50 dark:bg-background">
       <HeroSection theme={theme} />
       <FeaturesSection />
+      <McpSection />
       <ScreenshotsSection />
       <LifecycleSection />
       <OwnershipSection />

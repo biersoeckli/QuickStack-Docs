@@ -1,62 +1,35 @@
 ---
 sidebar_position: 0
-title: "MCP Server (Canary)"
+title: "MCP Server (Beta)"
 icon: Bot
 description: "Connect AI clients such as Claude Code, Codex and GitHub Copilot to QuickStack through the remote Model Context Protocol server."
-keywords: ["QuickStack MCP", "Model Context Protocol", "MCP server", "Claude Code", "Codex", "GitHub Copilot", "canary"]
+keywords: ["QuickStack MCP", "Model Context Protocol", "MCP server", "Claude Code", "Codex", "GitHub Copilot", "beta"]
 ---
 
+The QuickStack MCP server lets AI clients such as Claude Code, Codex, and GitHub Copilot work with your QuickStack instance through the [Model Context Protocol](https://modelcontextprotocol.io). You can inspect resources such as projects and, with write access enabled, perform actions such as deploying apps.
+
 <Callout type="warn">
-**Canary feature.** The MCP server is still in active development and is only available on the [canary channel](#enable-the-mcp-server). Tool arguments and results are passed to the AI host and model. Only connect trusted clients, and do not rely on it in production yet.
+**Beta feature.** MCP is available on all QuickStack channels. Only connect trusted clients. Tool arguments and results are passed to the AI host and model. Avoid relying on the MCP server in production during beta.
 </Callout>
-
-The remote MCP server exposes QuickStack as a [Model Context Protocol](https://modelcontextprotocol.io) endpoint under your QuickStack origin. AI clients such as Claude Code, Codex and GitHub Copilot can then read and change QuickStack state.
-
-Authentication reuses the [REST API key](/docs/rest-api/authentication) you already use.
-
-## Available tools
-
-Instead of one tool per REST endpoint, the server exposes a small, fixed set of generic tools:
-
-| Tool | Read-only | Purpose |
-|------|-----------|---------|
-| `search_operations` | Yes | Discover operations and fetch their schemas on demand. |
-| `execute_read_operation` | Yes | Run a read-only operation by `operationId`, with `pathParams` and `query`. |
-| `execute_operation` | No | Run a mutating operation by `operationId`, with `pathParams`, `query` and `body`. |
-
-`search_operations` accepts an optional free-text `search` term and a `detail` level (`name`, `summary`, or `full`). Each result reports `readOnly` and which tool to call, so a client can discover an operation cheaply and only pull in the full input/output schema when it needs it.
-
-Because execution goes through the same API layer as the REST API, validation, authorization, error handling and business logic behave exactly as they do for REST. Operations without a JSON response or with a non-JSON request body—such as binary file read/write on agent sandboxes—are excluded from the catalog and return an error instead.
-
-## Security
-
-<Callout type="error">
-The MCP server is built on top of the REST API, so read operations can return secrets in plaintext—including app environment variables, build arguments, Git tokens, container registry credentials and app basic-auth passwords. Write operations can send the same values. Only connect trusted AI clients and use a REST API key from a user with the minimum required permissions.
-</Callout>
-
-- The endpoint authenticates with a REST API key and runs with the permissions of its owning user, exactly like the REST API.
-- Tool arguments and results are passed to the AI host and model.
-- The API key is never included in tool results, errors, or logs.
-- The endpoint is stateless and follows the MCP Streamable HTTP transport.
 
 ## Enable the MCP server
 
-The MCP server is gated behind the canary channel and requires administrator access.
+You need administrator access to enable MCP.
 
-1. Open **Settings** → **Platform** → **Updates & Add-Ons** and turn on **Canary Channel**. Confirm the warning.
-2. Open **Settings** → **Developer** → **MCP Server**. This page only appears when the canary channel is on.
-3. Turn on **Enable the MCP server at /api/mcp**.
-4. Create a REST API key in **Settings** → **Account & Access** → **API Keys** and copy it.
+1. Open **Settings** → **Developer** → **MCP Server**.
+2. Set **MCP status** to **Read only** to start. Choose **Read & write** if the client needs to perform actions such as deploying, deleting, or executing commands.
+3. Leave **Expose secrets in MCP responses** off unless a trusted client needs secret values. See [Permissions and secrets](#permissions-and-secrets).
+4. Create a [REST API key](/docs/rest-api/authentication) in **Settings** → **Account & Access** → **API Keys**. Use an account with the minimum permissions the client needs.
 
-The endpoint is served at:
+Use this endpoint on your QuickStack instance:
 
-```
+```text
 https://<your-quickstack-host>/api/mcp
 ```
 
-## Connect a client
+## Connect your client
 
-Send the REST API key as a bearer token (`Authorization: Bearer <key>`). The client sets the MCP protocol headers itself.
+Configure your client to send the REST API key in the `Authorization: Bearer <key>` header. Keep real API keys out of committed configuration files.
 
 ### Claude Code
 
@@ -121,9 +94,62 @@ Add the server to `.vscode/mcp.json`. VS Code prompts for the key through the in
 
 VS Code also reads a portable `.mcp.json` at the workspace root, which uses the same `mcpServers` shape as Claude Code.
 
+## Verify the connection
+
+Ask your AI client to run a read-only check:
+
+> List the QuickStack projects I can access.
+
+If the client can list the projects visible to the account that owns the API key, the connection is working. If the request fails, check the response:
+
+| HTTP status | JSON-RPC error | What to check |
+|-------------|----------------|---------------|
+| `401` | `1002` (`Unauthorized`) | Verify that the client sends a valid REST API key in the bearer header. |
+| `404` | `1001` (`MCP server is disabled.`) | Check that **MCP status** is set to **Read only** or **Read & write**. |
+
+## Permissions and secrets
+
+MCP requests run with the permissions of the user who owns the REST API key. **Read only** limits the available tools to discovering and running read operations. **Read & write** also makes the write tool available, subject to the same user permissions.
+
+QuickStack redacts secret fields from MCP responses by default. These include app and agent environment variables, build arguments, Git tokens, SSH private keys, registry and basic-auth passwords, webhook IDs, health-check headers, LLM admin keys, and temporary sandbox access URLs and API tokens. This setting applies only to MCP responses.
+
+<Callout type="warn">
+With **Expose secrets in MCP responses** enabled, secret fields can reach the AI host and model in plaintext. Write operations can send secret values in their arguments in either redaction setting.
+</Callout>
+
+When replacing a whole app or agent configuration, supply the existing secret values from a secure source if the read response omitted them. Empty strings can overwrite stored secrets.
+
+QuickStack excludes the API key used to authenticate the request from tool results, errors, and logs.
+
+### Disable the MCP server
+
+Go to **Settings** → **Developer** → **MCP Server** and set **MCP status** to **Off**.
+
+## Technical reference
+
+### Available tools
+
+Instead of one tool per REST endpoint, the server exposes a small, fixed set of generic tools:
+
+| Tool | Read-only | Purpose |
+|------|-----------|---------|
+| `quickstack_search_operations` | Yes | Discover operations and fetch their schemas on demand. |
+| `quickstack_execute_read_operation` | Yes | Run a read-only operation by `operationId`, with `pathParams` and `query`. |
+| `quickstack_execute_operation` | No | Run a mutating operation by `operationId`, with `pathParams`, `query` and `body`. Only available in **Read & write** mode. |
+
+### Discover and run operations
+
+Call `quickstack_search_operations` to find an operation ID and its schema. Use `quickstack_execute_read_operation` for read operations or `quickstack_execute_operation` for writes.
+
+`quickstack_search_operations` accepts an optional free-text `search` term, a `detail` level (`name`, `summary`, or `full`), and a `limit` (default `25`, maximum `100`). `detail: "full"` requires a search term. Each result reports `readOnly`, `supported`, and which tool to call, so a client can discover an operation cheaply and only pull in the full input/output schema when it needs it.
+
+List operations accept `limit` (1–100, default `50`) and an opaque `cursor` from the previous response. Tool responses over the size limit are truncated with a hint to narrow the request.
+
+Because execution goes through the same API layer as the REST API, validation, authorization, error handling and business logic behave exactly as they do for REST. Operations without a JSON response or with a non-JSON request body—such as binary file read/write on agent sandboxes—are excluded from the catalog and return an error instead.
+
 ### Generic MCP client
 
-Any MCP Streamable HTTP client can call the endpoint directly:
+The endpoint is stateless and uses MCP Streamable HTTP. It accepts `POST` requests. `GET` and `DELETE` return `405 Method Not Allowed`. For example, a client can list the available tools with this request:
 
 ```
 POST https://<your-quickstack-host>/api/mcp
@@ -133,9 +159,3 @@ Authorization: Bearer <YOUR_REST_API_KEY>
 
 {"jsonrpc":"2.0","id":1,"method":"tools/list"}
 ```
-
-Call `search_operations` first to discover operation ids and their schemas, then call `execute_read_operation` or `execute_operation` with `pathParams`, `query` and `body`.
-
-## Disable the MCP server
-
-Turn off **Enable the MCP server at /api/mcp** in **Settings** → **Developer** → **MCP Server**. When the MCP server or the canary channel is disabled, the endpoint returns JSON-RPC error `-32002` (`MCP server is disabled.`) with HTTP status `404`. A missing or invalid REST API key returns JSON-RPC error `-32001` (`Unauthorized`) with HTTP status `401`.

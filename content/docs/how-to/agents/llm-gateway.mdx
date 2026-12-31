@@ -39,12 +39,21 @@ You can also deploy **LiteLLM** from the [template catalog](/docs/how-to/templat
 
 ## Use a gateway with an Agent Sandbox
 
-When creating or editing an Agent Sandbox, choose the **LLM Gateway** and a **Model Alias** in its model configuration. The alias identifies which model the gateway should route to.
+When creating or editing an Agent Sandbox, choose the **LLM Gateway** and one or more **Model Aliases** in its model configuration (**Configuration → Source → Edit model configuration**). The alias identifies which model the gateway should route to.
 
 <Callout>
 **Model aliases**
-Templates receive the gateway URL and alias as environment variables, so the harness in each Sandbox Instance talks only to the gateway. Available model aliases come from the gateway's LiteLLM configuration.
+Templates receive the gateway URL and selected aliases as environment variables, so the harness in each Sandbox Instance talks only to the gateway. Available model aliases come from the gateway's LiteLLM configuration. Only aliases currently available on the gateway can be selected; saving the model configuration removes aliases that are no longer available and requires at least one available alias.
 </Callout>
+
+## Per-sandbox virtual keys
+
+QuickStack creates a separate LiteLLM virtual key for every Sandbox Instance and passes it to the sandbox through a per-sandbox Kubernetes Secret. This lets QuickStack attribute usage and revoke access per sandbox:
+
+- For a sandbox with a **Custom Tag**, the normalized tag is used as the LiteLLM `user_id`. QuickStack creates the LiteLLM user if it does not exist and reuses it for later sandboxes with the same tag.
+- **Stop** deletes the sandbox and attempts to delete its LiteLLM key; the Kubernetes Secret is always deleted even if LiteLLM key deletion fails.
+- **Suspend** and **Resume** keep the same sandbox and virtual key.
+
 
 ## Related
 

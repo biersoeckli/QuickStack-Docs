@@ -43,6 +43,12 @@ Docker images, build logs, and temp files accumulate over time. QuickStack provi
 k3s and QuickStack manage old data/images automatically. Use these cleanup options only when experiencing disk space issues. Copies of pulled external images (e.g. MariaDB) are managed by k3s and cannot be removed through this interface.
 </Callout>
 
+### Monitoring history
+
+Under **Settings** → **Platform** → **Operations & Maintenance**, the **Monitoring history** card sets how long app and node monitoring samples are kept. Enter a retention between **1 and 168 hours** (default **24 hours**) and click **Save retention**.
+
+See [Cluster Monitoring](/docs/how-to/admin/cluster-monitoring#monitoring-history) for details.
+
 ## K3s cluster upgrades
 
 Upgrade the underlying k3s Kubernetes distribution from the UI.

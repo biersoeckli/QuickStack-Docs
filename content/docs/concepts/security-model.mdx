@@ -14,6 +14,7 @@ This page summarizes the security model so operators and compliance reviewers ca
 - Ingress and egress rules are per app and per port, with `TCP` or `UDP`.
 - Rules are bidirectional: adding a rule from one side creates the matching rule on the other.
 - Each app has a separate **Internet Access** egress switch.
+- **Traefik Access** is an independent egress switch, off by default, that allows reaching other workloads through the cluster's Traefik ingress without enabling general internet access.
 - Databases created from templates deny internet access automatically.
 
 See [Networking & Policies](/docs/how-to/networking) for the full model.

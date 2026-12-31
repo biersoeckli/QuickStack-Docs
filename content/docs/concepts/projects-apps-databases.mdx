@@ -13,9 +13,7 @@ A **project** is a logical grouping of workloads. Every app, database, and Agent
 
 - All workloads in a project share a Kubernetes namespace and can reach each other over [internal hostnames](/docs/how-to/networking#internal-service-hostnames) once a [network policy](/docs/how-to/networking) rule allows it.
 - Access control is granted per project, optionally down to a single app. See [Users & Groups](/docs/how-to/admin/users-and-groups).
-- A project has a **type**, chosen at creation and not changeable afterwards:
-  - **App** — for applications and databases.
-  - **Agent** — for Agent Sandboxes and their Sandbox Instances. This type only appears when the Kubernetes Agent Sandbox add-on is installed. See [Agent Sandbox](/docs/how-to/agents).
+- Apps, databases, and Agent Sandboxes can live in the same project. Agent Sandboxes are available when the Kubernetes Agent Sandbox add-on is installed. See [Agent Sandbox](/docs/how-to/agents).
 
 ## Apps
 
@@ -53,7 +51,7 @@ Each app has runtime properties that are applied at deploy time:
 The **Project Canvas** is the default view of a project. It has two modes:
 
 - **Network graph** — apps, databases, and Agent Sandboxes as nodes, with their connections as edges. You can create, connect, and monitor workloads here.
-- **Table** — a flat list of the project's apps.
+- **Table** — a flat list of the project's apps, databases, and Agent Sandboxes.
 
 Selecting a node opens its **details drawer** with deployment history, logs, stats, backups, and all settings.
 
