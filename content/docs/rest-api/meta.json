@@ -4,6 +4,7 @@
   "pages": [
     "overview",
     "authentication",
-    "javascript-typescript-sdk"
+    "javascript-typescript-sdk",
+    "reference"
   ]
 }

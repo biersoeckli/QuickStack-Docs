@@ -5,7 +5,8 @@ const withMDX = createMDX();
 /** @type {import('next').NextConfig} */
 const config = {
   output: 'standalone',
-  serverExternalPackages: ['@takumi-rs/image-response'],
+  outputFileTracingIncludes: { '/*': ['./quickstack.openapi.json'] },
+  serverExternalPackages: ['@takumi-rs/image-response', 'takumi-js'],
   reactStrictMode: true,
   async redirects() {
     return [
