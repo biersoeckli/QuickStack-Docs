@@ -42,13 +42,7 @@ export function baseOptions() {
         url: '/docs',
         // secondary items will be displayed differently on navbar
         secondary: false,
-      },
-      {
-        icon: <BracesIcon />,
-        text: 'API Reference',
-        url: '/docs/rest-api/reference',
-        secondary: false,
-      },
+      }
     ],
     githubUrl: `https://github.com/${gitConfig.user}/QuickStack`,
   } satisfies BaseLayoutProps;
