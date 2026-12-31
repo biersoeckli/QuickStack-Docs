@@ -1,8 +1,10 @@
-import { docs } from 'fumadocs-mdx:collections/server';
-import { type InferPageType, loader, multiple } from 'fumadocs-core/source';
+import { defineDocs } from 'fumadocs-mdx/macro';
+import { type InferPageType, loader } from 'fumadocs-core/source';
 import { lucideIconsPlugin } from 'fumadocs-core/source/lucide-icons';
 import { openapi } from '@/lib/openapi';
 import type { Folder, Node, Root } from 'fumadocs-core/page-tree';
+
+const docs = defineDocs({ dir: 'content/docs', docs: { async: false } });
 
 const apiSource = await openapi.staticSource({
   baseDir: 'rest-api/reference',
@@ -16,10 +18,10 @@ for (const file of apiSource.files) {
 }
 
 export const source = loader(
-  multiple({
+  {
     docs: docs.toFumadocsSource(),
     openapi: apiSource,
-  }),
+  },
   { baseUrl: '/docs', plugins: [lucideIconsPlugin(), openapi.loaderPlugin()] },
 );
 
@@ -64,7 +66,7 @@ export function getPageImage(page: InferPageType<typeof source>) {
 }
 
 export async function getLLMText(page: InferPageType<typeof source>) {
-  if (page.data.type === 'openapi') {
+  if (page.type === 'openapi') {
     const schema = page.data.getSchema().bundled;
     const operations = page.data.getOpenAPIPageProps().operations ?? [];
     const details = operations.map(({ method, path }) => ({
